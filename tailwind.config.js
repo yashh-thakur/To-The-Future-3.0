@@ -29,8 +29,8 @@ module.exports = {
         'shimmer': 'shimmer 8s linear infinite',
         'float': 'float 6s ease-in-out infinite',
         'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
-        'marquee': 'marquee 25s linear infinite',
-        'marquee-reverse': 'marqueeReverse 25s linear infinite',
+        'marquee': 'marquee 130s linear infinite',
+        'marquee-reverse': 'marqueeReverse 60s linear infinite',
         'spin-slow': 'spin 15s linear infinite',
       },
       keyframes: {

@@ -2,6 +2,21 @@ import React, { useState } from 'react';
 import { Calculator, Check, Zap, Shield, Sparkles, ArrowRight } from 'lucide-react';
 
 const domains = [
+  { id: 'salesforce-sales', name: 'Salesforce Sales Cloud', basePrice: 22000, weeks: 6 },
+  { id: 'salesforce-service', name: 'Salesforce Service Cloud', basePrice: 22000, weeks: 6 },
+  { id: 'salesforce-marketing', name: 'Salesforce Marketing Cloud & Account Engagement', basePrice: 24000, weeks: 7 },
+  { id: 'salesforce-commerce', name: 'Salesforce Commerce Cloud', basePrice: 26000, weeks: 8 },
+  { id: 'salesforce-experience', name: 'Salesforce Experience & Partner Communities', basePrice: 23000, weeks: 7 },
+  { id: 'salesforce-platform', name: 'Salesforce Lightning Platform & App Development', basePrice: 25000, weeks: 7 },
+  { id: 'salesforce-revenue', name: 'Salesforce Revenue, CPQ & Billing Cloud', basePrice: 28000, weeks: 8 },
+  { id: 'salesforce-mulesoft', name: 'MuleSoft API & Enterprise Integration', basePrice: 30000, weeks: 9 },
+  { id: 'salesforce-data', name: 'Salesforce Data Cloud & Customer 360', basePrice: 32000, weeks: 10 },
+  { id: 'salesforce-einstein', name: 'Einstein AI & Agentforce Automation', basePrice: 30000, weeks: 9 },
+  { id: 'salesforce-tableau', name: 'Tableau CRM, BI & Analytics', basePrice: 26000, weeks: 7 },
+  { id: 'salesforce-slack', name: 'Slack Sales Elevate & Workflow Integration', basePrice: 18000, weeks: 5 },
+  { id: 'salesforce-industry', name: 'Salesforce Industry & Financial Clouds', basePrice: 34000, weeks: 10 },
+  { id: 'salesforce-security', name: 'Salesforce Shield, Identity & Security', basePrice: 20000, weeks: 6 },
+  { id: 'salesforce-migration', name: 'Salesforce Migration, Audit & Managed Support', basePrice: 18000, weeks: 5 },
   { id: 'web', name: 'Enterprise Web & Cloud SaaS', basePrice: 20000, weeks: 6 },
   { id: 'ai', name: 'AI, LLM & Machine Learning Systems', basePrice: 28000, weeks: 8 },
   { id: 'mobile', name: 'Cross-Platform Mobile (iOS/Android)', basePrice: 22000, weeks: 7 },

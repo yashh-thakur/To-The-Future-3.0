@@ -33,17 +33,32 @@ import { Link } from 'react-router-dom';
 // IT Services Catalog
 const itServices = [
   {
+    id: 'salesforce',
+    title: 'Salesforce Cloud, CRM & Digital Transformation',
+    description: 'Complete Salesforce consulting and implementation across CRM, customer experience, automation, integrations, AI, analytics, and managed operations.',
+    icon: <Cloud className="w-6 h-6" />,
+    features: [
+      'Sales, Service, Marketing, Commerce, Experience, CPQ & Revenue Cloud implementation',
+      'Apex, Lightning Web Components, Flows, OmniStudio & custom AppExchange applications',
+      'MuleSoft APIs, ERP/legacy migrations, Data Cloud, identity, security & Customer 360 integration',
+      'Einstein AI, Agentforce, Tableau analytics, Slack automation & ongoing managed support'
+    ],
+    techStack: ['Sales Cloud', 'Apex', 'LWC', 'MuleSoft', 'Einstein', 'Tableau'],
+    badge: 'SALESFORCE EXPERTISE'
+  },
+  {
     id: 'custom-software',
     title: 'Custom Enterprise Software & Web Platforms',
-    description: 'Scalable, event-driven architectures designed for high transactional throughput and zero downtime.',
+    description: 'Scalable frontend and backend architectures designed for high transactional throughput, responsive experiences, and zero downtime.',
     icon: <Code2 className="w-6 h-6" />,
     features: [
+      'Modern Responsive Frontend Development (React, Next.js & TypeScript)',
       'Microservices & Event-Driven Architecture (Kafka / RabbitMQ)',
       'High-Concurrency Distributed Backend Systems',
       'Enterprise SaaS Platforms with Multi-Tenant Isolation',
       'Robust GraphQL & REST API Gateways'
     ],
-    techStack: ['React', 'Next.js', 'Node.js', 'Go', 'PostgreSQL', 'Redis'],
+    techStack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Go', 'PostgreSQL', 'Redis'],
     badge: 'MISSION-CRITICAL'
   },
   {
@@ -120,6 +135,37 @@ const itServices = [
 
 // Tech stack technologies for marquee
 const techList = [
+  { name: 'Salesforce Sales Cloud', tag: 'CRM' },
+  { name: 'Salesforce Service Cloud', tag: 'Support' },
+  { name: 'Salesforce Marketing Cloud', tag: 'Engagement' },
+  { name: 'Account Engagement', tag: 'Pardot' },
+  { name: 'Salesforce Commerce Cloud', tag: 'Commerce' },
+  { name: 'Salesforce Experience Cloud', tag: 'Portals' },
+  { name: 'Salesforce Revenue Cloud', tag: 'Revenue' },
+  { name: 'CPQ & Billing', tag: 'Subscriptions' },
+  { name: 'Salesforce Data Cloud', tag: 'Customer 360' },
+  { name: 'Einstein AI', tag: 'Artificial Intelligence' },
+  { name: 'Agentforce', tag: 'AI Agents' },
+  { name: 'MuleSoft Anypoint', tag: 'Integration' },
+  { name: 'Salesforce Integration Cloud', tag: 'APIs' },
+  { name: 'Lightning Platform', tag: 'Low Code' },
+  { name: 'Lightning Web Components', tag: 'Frontend' },
+  { name: 'Apex', tag: 'Backend' },
+  { name: 'SOQL / SOSL', tag: 'Database Query' },
+  { name: 'Salesforce Flow', tag: 'Automation' },
+  { name: 'OmniStudio', tag: 'Digital Experiences' },
+  { name: 'Tableau', tag: 'Analytics' },
+  { name: 'CRM Analytics', tag: 'BI' },
+  { name: 'Salesforce Shield', tag: 'Security' },
+  { name: 'Salesforce Identity', tag: 'SSO & IAM' },
+  { name: 'Salesforce B2B & B2C Commerce', tag: 'Omnichannel' },
+  { name: 'Slack', tag: 'Collaboration' },
+  { name: 'Heroku', tag: 'Cloud Apps' },
+  { name: 'Health Cloud', tag: 'Healthcare' },
+  { name: 'Financial Services Cloud', tag: 'Finance' },
+  { name: 'Education Cloud', tag: 'Education' },
+  { name: 'Manufacturing & Consumer Goods Cloud', tag: 'Industries' },
+  { name: 'AppExchange', tag: 'Marketplace' },
   { name: 'React / Next.js', tag: 'Frontend' },
   { name: 'TypeScript', tag: 'Language' },
   { name: 'Python', tag: 'AI & Data' },
@@ -224,12 +270,9 @@ const testimonials = [
   }
 ];
 
-// Global hubs
+// Technology centers
 const globalHubs = [
-  { city: 'San Francisco', role: 'HQ & Architecture Labs', time: 'PST / UTC-8' },
-  { city: 'London', role: 'European Operations', time: 'GMT / UTC+0' },
-  { city: 'Singapore', role: 'APAC Engineering Hub', time: 'SGT / UTC+8' },
-  { city: 'Bangalore', role: 'Cloud & AI Innovation Center', time: 'IST / UTC+5:30' },
+  { city: 'Jaipur', role: 'Technology & Innovation Center', time: 'IST / UTC+5:30' },
 ];
 
 const Homepage = ({ onOpenConsultation }) => {
@@ -1026,11 +1069,11 @@ const Homepage = ({ onOpenConsultation }) => {
             <div className="space-y-3 bg-[#081230] p-5 rounded-2xl border border-cyan-500/20 text-xs text-gray-300">
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-cyan-400" />
-                <span>Direct Inquiries: <a href="mailto:hello@tothefuture.tech" className="text-white hover:text-cyan-300 font-semibold">hello@tothefuture.tech</a></span>
+                <span>Direct Inquiries: <a href="mailto:support@tothefuture.in" className="text-white hover:text-cyan-300 font-semibold">support@tothefuture.in</a></span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-cyan-400" />
-                <span>Direct Line: <span className="text-white font-semibold">+1 (800) 883-FUTURE</span></span>
+                <span>Direct Line: <span className="text-white font-semibold">+91 8559988992</span></span>
               </div>
               <div className="flex items-center space-x-3">
                 <Clock className="w-4 h-4 text-emerald-400" />
@@ -1041,9 +1084,9 @@ const Homepage = ({ onOpenConsultation }) => {
             {/* Global Hubs */}
             <div>
               <h4 className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3 font-semibold">
-                Technology Centers
+                Technology Center
               </h4>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 {globalHubs.map((hub, idx) => (
                   <div key={idx} className="bg-[#09122c] p-3 rounded-xl border border-white/5">
                     <div className="flex items-center space-x-1.5 text-white font-bold text-xs">
