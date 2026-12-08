@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, Send, CheckCircle2, ShieldCheck, Clock } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -38,10 +38,28 @@ const ConsultationModal = ({ isOpen, onClose, initialService = '' }) => {
     onClose();
   };
 
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (initialService) {
+      setFormData((current) => ({ ...current, service: initialService }));
+    }
+  }, [initialService, isOpen]);
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto overscroll-contain">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -57,7 +75,7 @@ const ConsultationModal = ({ isOpen, onClose, initialService = '' }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-full max-w-2xl bg-[#070e24] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-900/30 overflow-hidden z-10 my-8"
+            className="relative w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100vh-3rem)] bg-[#070e24] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-900/30 overflow-y-auto overscroll-contain z-10 my-2 sm:my-8"
           >
             {/* Header Glowing Bar */}
             <div className="h-1.5 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600" />
@@ -65,7 +83,7 @@ const ConsultationModal = ({ isOpen, onClose, initialService = '' }) => {
             {/* Close Button */}
             <button
               onClick={handleClose}
-              className="absolute top-5 right-5 text-gray-400 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+              className="sticky top-3 float-right mr-3 mt-3 z-20 text-gray-400 hover:text-white p-2 rounded-full bg-[#070e24]/90 backdrop-blur-sm hover:bg-white/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
