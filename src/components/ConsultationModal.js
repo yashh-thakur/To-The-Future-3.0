@@ -75,7 +75,7 @@ const ConsultationModal = ({ isOpen, onClose, initialService = '' }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100vh-3rem)] bg-[#070e24] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-900/30 overflow-y-auto overscroll-contain z-10 my-2 sm:my-8"
+            className="relative w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100vh-3rem)] bg-[#070e24] border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-900/30 overflow-y-auto overscroll-contain scrollbar-hide z-10 my-2 sm:my-8"
           >
             {/* Header Glowing Bar */}
             <div className="h-1.5 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600" />
